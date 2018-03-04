@@ -19,3 +19,5 @@
  1. Для начала необходимо инициализировать `clientId`, `clientSecret` в классе `Shikimori`.
  2. C помощью сохраненного `refreshToken` из Авторизации п. 6 получить `AccessToken accessToken`, используя метод `Shikimori.refreshToken(String refreshToken)`.
  3. Где-нибуть сохранить параметры accessToken.
+
+[Дополнительная информация и регистрация приложения.](https://shikimori.org/oauth)
