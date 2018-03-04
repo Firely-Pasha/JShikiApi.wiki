@@ -7,7 +7,7 @@
  3. Пользователь должен разрешить доступ приложению к его аккаунту.
  4. После разрешения прав доступа пользователь будет перенаправлен на `redirect_uri` с параметром `code`, в котором содержится ключ `autorization_code`.
  5. Дальше нужно получить `AccessToken accessToken` c помощью метода `Shikimori.requestAccessToken(String authorizationCode)`, где `authorizationCode` - это ключ `autorization_code`, полученный в п. 4. 
- 6. Где-нибуть сохранить параметры accessToken.
+ 6. Где-нибудь сохранить параметры accessToken.
 
 **Время жизни токена 24 часа.**
 
@@ -18,6 +18,6 @@
 ### Обновление `accessToken`:
  1. Для начала необходимо инициализировать `clientId`, `clientSecret` в классе `Shikimori`.
  2. C помощью сохраненного `refreshToken` из Авторизации п. 6 получить `AccessToken accessToken`, используя метод `Shikimori.refreshToken(String refreshToken)`.
- 3. Где-нибуть сохранить параметры accessToken.
+ 3. Где-нибудь сохранить параметры `accessToken`.
 
 [Дополнительная информация и регистрация приложения.](https://shikimori.org/oauth)
