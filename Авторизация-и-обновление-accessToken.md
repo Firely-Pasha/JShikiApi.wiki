@@ -9,7 +9,7 @@
  5. Дальше нужно получить `AccessToken accessToken` c помощью метода `Shikimori.requestAccessToken(String authorizationCode)`, где `authorizationCode` - это ключ `autorization_code`, полученный в п. 4. 
  6. Где-нибудь сохранить параметры accessToken.
 
-**Время жизни токена 24 часа.**
+**Время жизни токена: 24 часа.**
 
 Если авторизация прошла успешно, то такие методы как `Users.whoAmI()` будут корректно работать. 
 
