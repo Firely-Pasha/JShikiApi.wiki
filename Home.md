@@ -24,9 +24,3 @@ animeSearchFilter.setLimit(20);
 animeSearchFilter.getSeasons().getYes().add(new SeasonYear(Season.SUMMER, 2007));
 List<Anime> animeList = Animes.getList(animeSearchFilter);
 ```
-
-### Описание пакетов
-* [`Core`](https://github.com/Firely-Pasha/JShikiApi/tree/master/src/main/java/net/pagala/JShikiApi/Core)- содержит все методы взаимодействия с сайтом. 
-* [`Filters`](https://github.com/Firely-Pasha/JShikiApi/tree/master/src/main/java/net/pagala/JShikiApi/Filters) - содержит все, что связано с поиском по критериям.
-* [`Items`](https://github.com/Firely-Pasha/JShikiApi/tree/master/src/main/java/net/pagala/JShikiApi/Items) - содержит все возвращаемые объекты.
-* [`RequestItems`](https://github.com/Firely-Pasha/JShikiApi/tree/master/src/main/java/net/pagala/JShikiApi/RequestItems) - содержит все сложные отправляемые объекты.
