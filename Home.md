@@ -5,12 +5,12 @@
 Пример:
 
 ```java
-AnimeFull anime = Animes.get(animeId);
-List<Manga> mangaList = Mangas.getList(mangaSearchFilter);
-UserRate newUserRate = UserRates.update(userRateId, userRateToUpdate);
+ApiCall<AnimeFull> anime = Animes.get(animeId);
+ApiCall<List<Manga>> mangaList = Mangas.getList(mangaSearchFilter);
+ApiCall<UserRate> newUserRate = UserRates.update(userRateId, userRateToUpdate);
 ```
 
-Для некоторых методов нужна авторизация, иначе будет ошибка и поле `Shikimori.responseCode` будет равно "401". 
+Для некоторых методов нужна авторизация, иначе будет ошибка "401". 
 Если поле `Shikimori.accessToken` недействительно и отлично от `null`, то такая ошибка будет при любом запросе.
 
 [Инструкция по авторизации](https://github.com/Firely-Pasha/JShikiApi/wiki/%D0%90%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%B8-%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-accessToken)
@@ -22,5 +22,5 @@ UserRate newUserRate = UserRates.update(userRateId, userRateToUpdate);
 AnimeSearchFilter animeSearchFilter = new AnimeSearchFilter();
 animeSearchFilter.setLimit(20);
 animeSearchFilter.getSeasons().getYes().add(new SeasonYear(Season.SUMMER, 2007));
-List<Anime> animeList = Animes.getList(animeSearchFilter);
+ApiCall<List<Anime>> animeList = Animes.getList(animeSearchFilter);
 ```
