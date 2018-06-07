@@ -1,5 +1,5 @@
 ### Описание
-Для некоторых методов нужна авторизация, иначе будет ошибка и поле `Shikimori.responseCode` будет равно "401". 
+Для некоторых методов нужна авторизация, иначе будет ошибка "401". 
 Если поле `Shikimori.accessToken` недействительно и отлично от `null`, то такая ошибка будет при любом запросе.
 
 ### Авторизация
@@ -10,7 +10,7 @@
     * `response_type` - тип ответа, который необходимо получить. Укажите `code`.
  3. Пользователь должен разрешить доступ приложению к его аккаунту.
  4. После разрешения прав доступа пользователь будет перенаправлен на `redirect_uri` с параметром `code`, в котором содержится ключ `autorization_code`.
- 5. Дальше нужно получить `OAuthToken oAuthToken` c помощью метода `Shikimori.requestAccessToken(String authorizationCode)`, где `authorizationCode` - это ключ `autorization_code`, полученный в п. 4. 
+ 5. Дальше нужно выполнить запрос `Shikimori.requestAccessToken(String authorizationCode)` (где `authorizationCode` - это ключ `autorization_code`, полученный в п. 4) и получить `OAuthToken oAuthToken`. 
  6. Где-нибудь сохранить параметры `oAuthToken` (`String accessToken`, `int expiresIn`, `String refreshToken`, `Date createdAt`).
 
 **Время жизни токена: 24 часа.**
@@ -21,7 +21,7 @@
 
 ### Обновление `accessToken`
  1. Для начала необходимо инициализировать `clientId`, `clientSecret` в классе `Shikimori`.
- 2. C помощью сохраненного `refreshToken` из Авторизации п. 6 получить `OAuthToken oAuthToken`, используя метод `Shikimori.refreshToken(String refreshToken)`.
+ 2. C помощью сохраненного `refreshToken` из Авторизации п. 6, выполнить запрос `Shikimori.refreshToken(String refreshToken)` и получить `OAuthToken oAuthToken`.
  3. Где-нибудь сохранить параметры `oAuthToken`.
 
 [Дополнительная информация и регистрация приложения.](https://shikimori.org/oauth)
