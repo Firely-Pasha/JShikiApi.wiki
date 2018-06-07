@@ -6,7 +6,7 @@
 
 ```java
 ApiCall<AnimeFull> anime = Animes.get(animeId);
-ApiCall<List<Manga>> mangaList = Mangas.getList(mangaSearchFilter);
+ApiCall<Manga[]> mangaList = Mangas.getList(mangaSearchFilter);
 ApiCall<UserRate> newUserRate = UserRates.update(userRateId, userRateToUpdate);
 ```
 
@@ -22,5 +22,5 @@ ApiCall<UserRate> newUserRate = UserRates.update(userRateId, userRateToUpdate);
 AnimeSearchFilter animeSearchFilter = new AnimeSearchFilter();
 animeSearchFilter.setLimit(20);
 animeSearchFilter.getSeasons().getYes().add(new SeasonYear(Season.SUMMER, 2007));
-ApiCall<List<Anime>> animeList = Animes.getList(animeSearchFilter);
+ApiCall<Anime[]> animeList = Animes.getList(animeSearchFilter);
 ```
