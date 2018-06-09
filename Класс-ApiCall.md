@@ -15,7 +15,7 @@ try(ApiResponse<AnimeFull> animeResponse = Animes.get(animeId).execute()) {
         AnimeFull animeFull = animeResponse.body();   // Получаем результат.
         System.out.println(animeFull.getName());
     } else {
-        System.out.println(animeResponse.code() + ": " + animeResponse.message());   // Выводим код ответа и сообщение
+        System.out.println(animeResponse.code() + ": " + animeResponse.message());   // Выводим код ответа и сообщение.
         System.out.println("Body: " + animeResponse.prettyRawBody());   // Выводим форматированный JSON-объект (сообщение сервера).
     }
 } catch (Exception e) {
@@ -45,11 +45,11 @@ Animes.get(animeId).enqueue(new ApiCallback<AnimeFull>() {
     @Override
     public void onResponse(ApiCall<AnimeFull> call, ApiResponse<AnimeFull> response) {
         if (response.isSuccessful()) {   // Проверяем, успешен ли запрос.
-            AnimeFull anime = response.body();    // Получаем результат
+            AnimeFull anime = response.body();    // Получаем результат.
             System.out.println(anime.getName());
         } else {
             System.out.println(response.code() + ": " + response.message());   // Выводим код ответа и сообщение.
-            System.out.println("Body: " + response.prettyRawBody());   // Выводим форматированный JSON-объект (сообщение сервера)
+            System.out.println("Body: " + response.prettyRawBody());   // Выводим форматированный JSON-объект (сообщение сервера).
         }
     }
 });
