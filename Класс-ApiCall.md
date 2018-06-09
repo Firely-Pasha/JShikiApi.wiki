@@ -45,7 +45,7 @@ Animes.get(animeId).enqueue(new ApiCallback<AnimeFull>() {
             AnimeFull anime = response.body();    // Получаем результат
             System.out.println(anime.getName());
         } else {
-            System.out.println(response.code() + ": " + response.message());   // Выводим код ответа и сообщение
+            System.out.println(response.code() + ": " + response.message());   // Выводим код ответа и сообщение.
             System.out.println("Body: " + response.prettyRawBody());   // Выводим форматированный JSON-объект (сообщение сервера)
         }
     }
