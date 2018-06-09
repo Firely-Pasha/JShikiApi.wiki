@@ -1,11 +1,11 @@
 ### Описание
 Для получения и отправки данных используются методы классов в пакете `net.pagala.JShikiApi.Core`.
-В результате выполнения методов возвращаются объекты класса `ApiCall`.
+В результате выполнения методов возвращаются объекты класса [`ApiCall`](https://github.com/Firely-Pasha/JShikiApi/blob/master/src/main/java/net/pagala/JShikiApi/Core/ApiCall.java).
 
 Объект класса `ApiCall` используется для управления запросом. С помощью него можно выполнить запрос синхронно (`ApiCall.execute()`), асинхронно (`ApiCall.enqueue()`) или отменить его (`ApiCall.cancel()`).
 
 ### Синхронный запрос
-При выполнении запроса синхронно, возвращается объект класса `ApiResponse`. Вызывать метод `ApiCall.execute()` лучше всего в блоке `try`, чтобы соденинение автоматически закрылось.
+При выполнении запроса синхронно, возвращается объект класса [`ApiResponse`](https://github.com/Firely-Pasha/JShikiApi/blob/master/src/main/java/net/pagala/JShikiApi/Core/ApiResponse.java). Вызывать метод `ApiCall.execute()` лучше всего в блоке `try`, чтобы соденинение автоматически закрылось.
 
 Пример синхронного запроса:
  
@@ -26,7 +26,7 @@ try(ApiResponse<AnimeFull> animeResponse = Animes.get(animeId).execute()) {
 ### Асинхронный запрос
 При выполнении запроса асинхронно, необходимо создать объект, который реализует интерфейс ApiCallback. 
 
-Список методов интерфейса ApiCallback:
+Список методов интерфейса [`ApiCallback`](https://github.com/Firely-Pasha/JShikiApi/blob/master/src/main/java/net/pagala/JShikiApi/Core/ApiCallback.java):
 * Метод `ApiCallback.onFailure()` - вызывается, если при выполнении запроса появится ошибка соединения или любая другая ошибка (`Exception`).
 * Метод `ApiCallback.onResponse()` - вызывается, если был получен ответ от сервера. Неважно какой, даже если это ошибка `404`.
 
