@@ -24,7 +24,7 @@ try(ApiResponse<AnimeFull> animeResponse = Animes.get(animeId).execute()) {
 ```
 
 ### Асинхронный запрос
-При выполнении запроса асинхронно, необходимо создать объект, который реализует интерфейс ApiCallback. 
+При выполнении запроса асинхронно, необходимо создать объект, который реализует интерфейс [`ApiCallback`](https://github.com/Firely-Pasha/JShikiApi/blob/master/src/main/java/net/pagala/JShikiApi/Core/ApiCallback.java). 
 
 Список методов интерфейса [`ApiCallback`](https://github.com/Firely-Pasha/JShikiApi/blob/master/src/main/java/net/pagala/JShikiApi/Core/ApiCallback.java):
 * Метод `ApiCallback.onFailure()` - вызывается, если при выполнении запроса появится ошибка соединения или любая другая ошибка (`Exception`).
