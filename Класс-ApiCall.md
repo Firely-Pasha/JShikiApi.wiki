@@ -10,11 +10,11 @@
 ```java
 try(ApiResponse<AnimeFull> animeResponse = Animes.get(animeId).execute()) {
     if (animeResponse.isSuccessful()) {   // Проверяем, успешен ли запрос.
-        AnimeFull animeFull = animeResponse.body();   // Получаем результат
+        AnimeFull animeFull = animeResponse.body();   // Получаем результат.
         System.out.println(animeFull.getName());
     } else {
         System.out.println(animeResponse.code() + ": " + animeResponse.message());   // Выводим код ответа и сообщение
-        System.out.println("Body: " + animeResponse.prettyRawBody());   // Выводим форматированный JSON-объект (сообщение сервера)
+        System.out.println("Body: " + animeResponse.prettyRawBody());   // Выводим форматированный JSON-объект (сообщение сервера).
     }
 } catch (Exception e) {
     e.printStackTrace();
