@@ -5,12 +5,17 @@
 ### Авторизация
  1. Для начала необходимо инициализировать `clientId`, `clientSecret` и `redirectUri` в классе `Shikimori`.
  2. Дальше нужно перенаправить пользователя по адресу [https://shikimori.org/oauth/authorize](https://shikimori.org/oauth/authorize), передав следующие параметры:
-    * `client_id` - идентификатор приложения
-    * `redirect_uri` - адрес, на который будет переадресован пользователь после прохождения авторизации. Для мобильных и standalone приложений значение параметра должно быть равно `urn:ietf:wg:oauth:2.0:oob`.
-    * `response_type` - тип ответа, который необходимо получить. Укажите `code`.
+    * `CLIENT_ID` - идентификатор приложения.
+    * `REDIRECT_URI` - адрес, на который будет переадресован пользователь после прохождения авторизации. Для мобильных и standalone приложений значение параметра должно быть равно `urn:ietf:wg:oauth:2.0:oob`.
+    * `RESPONSE_TYPE` - тип ответа, который необходимо получить. Укажите `code`.
+    
+    Пример: 
+    ```url
+    https://shikimori.org/oauth/authorize?client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&response_type=code
+    ```
  3. Пользователь должен разрешить доступ приложению к его аккаунту.
- 4. После разрешения прав доступа пользователь будет перенаправлен на `redirect_uri` с параметром `code`, в котором содержится ключ `autorization_code`.
- 5. Дальше нужно выполнить запрос `Shikimori.requestAccessToken(String authorizationCode)` (где `authorizationCode` - это ключ `autorization_code`, полученный в п. 4) и получить `OAuthToken oAuthToken`. 
+ 4. После разрешения доступа пользователь будет перенаправлен на `REDIRECT_URI` с параметром `CODE`, в котором будет содержаться ключ `AUTHORIZATION_CODE`.
+ 5. Дальше нужно выполнить запрос `Shikimori.requestAccessToken(String authorizationCode)` (где `authorizationCode` - это ключ `AUTHORIZATION_CODE`, полученный в п. 4) и получить `OAuthToken oAuthToken`. 
  6. Где-нибудь сохранить параметры `oAuthToken` (`String accessToken`, `int expiresIn`, `String refreshToken`, `Date createdAt`).
 
 **Время жизни токена: 24 часа.**
