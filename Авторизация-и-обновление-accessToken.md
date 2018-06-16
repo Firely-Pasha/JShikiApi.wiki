@@ -17,7 +17,7 @@
  4. После разрешения доступа пользователь будет перенаправлен на `https://shikimori.org/oauth/authorize/AUTHORIZATION_CODE`.
  5. Дальше нужно выполнить запрос `Shikimori.requestAccessToken(String authorizationCode)` (где `authorizationCode` - это ключ `AUTHORIZATION_CODE`, полученный в п. 4) и получить `OAuthToken oAuthToken`. 
  6. Где-нибудь сохранить параметры `oAuthToken` (`String accessToken`, `int expiresIn`, `String refreshToken`, `Date createdAt`).
- 7. Инициализировать accessToken с помощью метода Shikimori.setAccessToken().
+ 7. Инициализировать `accessToken` с помощью метода `Shikimori.setAccessToken()`.
 
 **Время жизни токена: 24 часа.**
 
@@ -29,6 +29,6 @@
  1. Для начала необходимо инициализировать `clientId`, `clientSecret` в классе `Shikimori`.
  2. C помощью сохраненного `refreshToken` из Авторизации п. 6, выполнить запрос `Shikimori.refreshToken(String refreshToken)` и получить `OAuthToken oAuthToken`.
  3. Где-нибудь сохранить параметры `oAuthToken`.
- 4. Инициализировать accessToken с помощью метода Shikimori.setAccessToken().
+ 4. Инициализировать `accessToken` с помощью метода `Shikimori.setAccessToken()`.
 
 [Дополнительная информация и регистрация приложения.](https://shikimori.org/oauth)
